@@ -8,6 +8,7 @@ erDiagram
     FARMS ||--o{ RABBITS : owns
     CAGES |o--o{ RABBITS : houses
     RABBITS |o--o{ RABBITS : "is parent of"
+    RABBITS ||--o{ WEIGHT_LOGS : "is weighed in"
 
     USERS {
         uuid id PK
@@ -43,6 +44,13 @@ erDiagram
         text status
         date birth_date
         date date_of_death
+        int death_no
+    }
+    WEIGHT_LOGS {
+        uuid id PK
+        uuid rabbit_id FK
+        decimal weight_kg
+        date weighed_on
     }
 ```
 
@@ -51,3 +59,7 @@ erDiagram
 - `id` is the primary key. `number` (R-0001) can be reused after a rabbit dies.
 - Age is not stored. It is calculated from `birth_date`.
 - Every cage and rabbit has a `farm_id`, so each farm's data stays separate.
+- Dead rabbits stay in the `rabbits` table, so family links are kept.
+- The first dead rabbit that had R-0004 is shown as D1-0004, the second as D2-0004.
+- `death_no` is saved when a death is recorded, so the label never changes.
+- Each weighing is a new row, so old weights are never overwritten.
